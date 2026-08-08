@@ -1,0 +1,6 @@
+{
+  "name": "Retro Space Shooter 3D",
+  "description": "A high-octane 3D arcade space shooter with neon sci-fi visuals, level progression, particle explosions, and local high score tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

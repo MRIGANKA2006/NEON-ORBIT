@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer utilities {
+  /* CRT Scanlines Overlay */
+  .crt-screen::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 20;
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+  }
+
+  /* Scanline sweep animation */
+  .crt-screen::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: rgba(18, 16, 16, 0.1);
+    opacity: 0;
+    z-index: 20;
+    pointer-events: none;
+    animation: crt-flicker 0.15s infinite;
+  }
+
+  /* Custom Glow borders */
+  .neon-glow-cyan {
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.2), inset 0 0 10px rgba(6, 182, 212, 0.1);
+  }
+  .neon-glow-emerald {
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2), inset 0 0 10px rgba(16, 185, 129, 0.1);
+  }
+  
+  /* Immersive UI Specific styles */
+  .neon-border {
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+    border: 1px solid rgba(34, 211, 238, 0.6);
+  }
+  .neon-border-pink {
+    box-shadow: 0 0 15px rgba(244, 114, 182, 0.4);
+    border: 1px solid rgba(244, 114, 182, 0.6);
+  }
+  .glow-text {
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+  }
+  .glow-text-magenta {
+    text-shadow: 0 0 8px rgba(244, 114, 182, 0.8);
+  }
+  .perspective-grid {
+    perspective: 400px;
+    transform-style: preserve-3d;
+  }
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(34, 211, 238, 0.12) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(34, 211, 238, 0.12) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: rotateX(65deg) translateY(-200px);
+    height: 150%;
+    width: 200%;
+    left: -50%;
+  }
+  .scrolling-grid {
+    animation: drift 3s linear infinite;
+  }
+
+  @keyframes drift {
+    from { transform: rotateX(65deg) translateY(-200px); }
+    to { transform: rotateX(65deg) translateY(-150px); }
+  }
+
+  @keyframes crt-flicker {
+    0% { opacity: 0.18; }
+    50% { opacity: 0.22; }
+    100% { opacity: 0.18; }
+  }
+}
+
+/* Scrollbar customization for retro terminals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.5);
+}
+

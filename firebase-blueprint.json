@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "pilotProfile": {
+      "collection": "pilotProfiles",
+      "fields": {
+        "email": { "type": "string", "required": true },
+        "scrap": { "type": "number", "required": true },
+        "highScore": { "type": "number", "required": true },
+        "totalGames": { "type": "number", "required": true },
+        "techTree": { "type": "map", "required": true },
+        "customization": { "type": "map", "required": true },
+        "achievements": { "type": "array", "required": true },
+        "updatedAt": { "type": "string", "required": true }
+      }
+    },
+    "chatSession": {
+      "collection": "chatSessions",
+      "fields": {
+        "email": { "type": "string", "required": true },
+        "messages": { "type": "array", "required": true },
+        "updatedAt": { "type": "string", "required": true }
+      }
+    },
+    "leaderboardEntry": {
+      "collection": "leaderboard",
+      "fields": {
+        "pilotName": { "type": "string", "required": true },
+        "score": { "type": "number", "required": true },
+        "level": { "type": "number", "required": true },
+        "date": { "type": "string", "required": true }
+      }
+    }
+  }
+}
